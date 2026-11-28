@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Budgeting for anak kos by ardan</title>
+<meta name="theme-color" content="#0b0713">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Budgeting">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;800&family=JetBrains+Mono:wght@500;700&display=swap');
 :root{--lime:#c6f432;--pink:#ff7a93;--mut:#8f88a6;--ln:rgba(255,255,255,.09);--w:480px}
@@ -202,4 +210,9 @@ $('#budSave').onclick=()=>{const v=+$('#bud').value;if(!v||v<=0)return toast('Is
 if(!sv('budget-config',cfg)){cfg=p;return toast('Gagal menyimpan')}closeAll();render();toast('Budget tersimpan 👍')};
 $('#reset').onclick=()=>{if(!confirm('Hapus SEMUA data (budget & transaksi)?')||!confirm('Beneran yakin? Tidak bisa dibatalkan.'))return;ex=[];cfg=null;sv('expenses',ex);sv('budget-config',null);closeAll();render();toast('Semua data dihapus')};
 render();
-</script></body></html>
+</script><script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(err => console.warn('SW gagal:', err)));
+}
+</script>
+</body></html>
